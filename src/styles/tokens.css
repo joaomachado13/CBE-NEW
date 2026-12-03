@@ -1,0 +1,162 @@
+/* ==========================================================================
+   CBE DESIGN SYSTEM — THREE-LAYER TOKEN ARCHITECTURE
+   Layer 1: Primitive Tokens (raw values, strict 4px grid)
+   Layer 2: Semantic Tokens (purpose aliases & dark section overrides)
+   Layer 3: Component Tokens (per-component bindings)
+   ========================================================================== */
+
+/* === LAYER 1: PRIMITIVES === */
+:root {
+  /* Neutrals (80% of composition) */
+  --p-white: #FFFFFF;
+  --p-slate-50: #F8FAFC;
+  --p-slate-100: #F4F6F9;
+  --p-slate-200: #DCE2EC;
+  --p-slate-300: #C3CDDC;
+  --p-slate-500: #64748B;
+  --p-slate-600: #4B5563;
+  --p-slate-900: #111827;
+
+  /* CBE Brand Blues (15% of composition) */
+  --p-blue-50: #EEF3FB;
+  --p-blue-100: #D9E4F5;
+  --p-blue-600: #003888;
+  --p-blue-700: #002870;
+  --p-blue-800: #001F57;
+
+  /* CBE Deep Navy */
+  --p-navy-900: #0B1F44;
+  --p-navy-950: #07132B;
+
+  /* CBE Red Accent (5% max) */
+  --p-red-50: #FEF2F2;
+  --p-red-600: #E00A17;
+  --p-red-700: #B90813;
+
+  /* Functional Feedback */
+  --p-green-700: #15803D;
+  --p-green-50: #F0FDF4;
+  --p-amber-700: #B45309;
+  --p-amber-50: #FFFBEB;
+  --p-error-600: #DC2626;
+  --p-error-50: #FEF2F2;
+
+  /* Spacing Scale — Strict 4px multiples */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Border Radius — Strict 4px multiples & concentric formula */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Elevation — Crisp, minimal, never muddy */
+  --shadow-xs: 0 1px 2px rgba(7, 19, 43, 0.05);
+  --shadow-sm: 0 2px 8px rgba(7, 19, 43, 0.06), 0 1px 2px rgba(7, 19, 43, 0.04);
+  --shadow-md: 0 8px 24px rgba(7, 19, 43, 0.10), 0 2px 6px rgba(7, 19, 43, 0.05);
+  --shadow-lg: 0 16px 40px rgba(7, 19, 43, 0.16), 0 4px 12px rgba(7, 19, 43, 0.06);
+
+  /* Motion — Emil Kowalski Design Engineering Curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 150ms;
+  --duration-fast: 160ms;
+  --duration-normal: 220ms;
+  --duration-exit: 180ms;
+  --duration-modal: 320ms;
+}
+
+/* === LAYER 2: SEMANTIC TOKENS (LIGHT MODE DEFAULT) === */
+:root {
+  --surface-canvas: var(--p-white);
+  --surface-subtle: var(--p-slate-100);
+  --surface-dark: var(--p-navy-950);
+  --surface-dark-elevated: var(--p-navy-900);
+
+  --text-primary: var(--p-slate-900);
+  --text-secondary: var(--p-slate-600);
+  --text-muted: var(--p-slate-500);
+  --text-on-dark: var(--p-slate-50);
+  --text-on-dark-muted: rgba(248, 250, 252, 0.72);
+  --text-on-primary: var(--p-white);
+
+  --color-primary: var(--p-blue-700);
+  --color-primary-hover: var(--p-blue-600);
+  --color-primary-active: var(--p-blue-800);
+  --color-primary-subtle: var(--p-blue-50);
+  --color-secondary: var(--p-navy-900);
+  --color-accent: var(--p-red-600);
+  --color-accent-hover: var(--p-red-700);
+
+  --border-hairline: var(--p-slate-200);
+  --border-strong: var(--p-slate-300);
+  --border-focus: var(--p-blue-700);
+
+  --status-success: var(--p-green-700);
+  --status-success-bg: var(--p-green-50);
+  --status-warning: var(--p-amber-700);
+  --status-warning-bg: var(--p-amber-50);
+  --status-error: var(--p-error-600);
+  --status-error-bg: var(--p-error-50);
+}
+
+/* Native Dark Sections (Hero, Institutional Highlights, Footer) */
+.section-dark {
+  --surface-canvas: var(--p-navy-950);
+  --surface-subtle: var(--p-navy-900);
+  --text-primary: var(--p-slate-50);
+  --text-secondary: rgba(248, 250, 252, 0.74);
+  --text-muted: rgba(248, 250, 252, 0.56);
+  --border-hairline: rgba(248, 250, 252, 0.14);
+  --border-strong: rgba(248, 250, 252, 0.24);
+  --color-secondary: var(--p-white);
+}
+
+/* === LAYER 3: COMPONENT TOKENS === */
+:root {
+  /* Button */
+  --btn-bg: var(--color-primary);
+  --btn-bg-hover: var(--color-primary-hover);
+  --btn-bg-active: var(--color-primary-active);
+  --btn-fg: var(--text-on-primary);
+  --btn-radius-sm: var(--radius-md);
+  --btn-radius-md: var(--radius-md);
+  --btn-radius-lg: var(--radius-lg);
+  --btn-active-scale: 0.97;
+
+  /* Card (Concentric: outer 16px - inner padding 8px = inner 8px) */
+  --card-bg: var(--surface-canvas);
+  --card-border: var(--border-hairline);
+  --card-radius-outer: var(--radius-xl);
+  --card-radius-inner: var(--radius-md);
+  --card-padding: var(--space-6);
+
+  /* Input */
+  --input-bg: var(--surface-canvas);
+  --input-border: var(--border-hairline);
+  --input-border-hover: var(--border-strong);
+  --input-border-focus: var(--border-focus);
+  --input-radius: var(--radius-md);
+  --input-height: var(--space-10);
+
+  /* Glass Floating Layers (Glisse Liquid Glass + 4px radius discipline) */
+  --glass-radius-bar: var(--radius-xl);
+  --glass-radius-panel: var(--radius-lg);
+  --glass-radius-control: var(--radius-md);
+}

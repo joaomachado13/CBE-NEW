@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Visual | CBE — Corrêa Barbosa Engenharia</title>
+  <link rel="stylesheet" href="./brand-kit/cbe-post-kit.css" />
+  <style>
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('./fonts/SpaceGrotesk-Regular.ttf') format('truetype');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('./fonts/SpaceGrotesk-Medium.ttf') format('truetype');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('./fonts/SpaceGrotesk-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('./fonts/SpaceGrotesk-Bold.ttf') format('truetype');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('./fonts/Inter_18pt-Regular.ttf') format('truetype');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('./fonts/Inter_18pt-Medium.ttf') format('truetype');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('./fonts/Inter_18pt-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('./fonts/Inter_18pt-Bold.ttf') format('truetype');
+      font-weight: 700;
+    }
+
+    body {
+      background: #07132B;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      padding: 48px 32px 96px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      padding-bottom: 32px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .header-left img {
+      height: 36px;
+      width: auto;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .header-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .header-sub {
+      color: #94A3B8;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .section {
+      margin-bottom: 64px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .section-desc {
+      color: #94A3B8;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #0B1F44;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-light {
+      background: #F4F6F9;
+      color: #111827;
+      border: 1px solid #DCE2EC;
+    }
+
+    .card-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #94A3B8;
+    }
+
+    .card-light .card-label {
+      color: #4B5563;
+    }
+
+    .card-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .asset-stage {
+      position: relative;
+      height: 180px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #07132B;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .card-light .asset-stage {
+      background: #FFFFFF;
+      border-color: #DCE2EC;
+    }
+
+    .asset-stage img,
+    .asset-stage svg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    .swatch {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0B1F44;
+    }
+
+    .swatch-color {
+      height: 72px;
+    }
+
+    .swatch-info {
+      padding: 12px;
+      font-size: 13px;
+    }
+
+    .swatch-hex {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Miniaturas de Composicao 4:5 (escala visual fiel) */
+    .post-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .post-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .post-frame-caption {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #94A3B8;
+    }
+
+    .mini-headline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mini-body {
+      font-size: 14px;
+      line-height: 1.45;
+      color: #CBD5E1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mini-logo {
+      width: 84px;
+      height: auto;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <img src="./logos/cbe-logo-horizontal-escuro.png" alt="CBE | Corrêa Barbosa Engenharia" />
+        <h1 class="header-title">Biblioteca Local de Assets & Padrões</h1>
+        <p class="header-sub">Referência visual unificada: 1. MONO Mídia &rarr; 2. WAGO Brasil &rarr; 3. Pinterest (filtrado)</p>
+      </div>
+      <div class="cbe-meta" style="color: #F8FAFC; border-left: 3px solid #E00A17; padding-left: 12px;">CBE | DESIGN SYSTEM v2.1</div>
+    </header>
+
+    <!-- PRODUCOES VALIDADAS -->
+    <section class="section">
+      <h2 class="section-title">0. Produções Validadas (Padrão Ouro)</h2>
+      <p class="section-desc">Peças oficiais aprovadas que servem como referência viva de layout, tipografia, Seamless e ritmo visual.</p>
+      <div class="card">
+        <div class="card-label">Carrossel 01 | Aprovado</div>
+        <div class="card-name">A Energia Agora Tem Hora (Tarifa Hora Certa ANEEL — 6 Slides)</div>
+        <p style="color: #CBD5E1; font-size: 14px;">Capa exclusiva full-bleed + Par Seamless 02–03 em off-white + Moldura 4:5 + Inversor lateral + Fechamento off-white.</p>
+        <div>
+          <a href="./producoes/2026-12-post-01-tarifa-hora-certa/index.html" style="display: inline-block; background: #E00A17; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; padding: 10px 18px; border-radius: 6px; text-decoration: none;">Abrir Carrossel 01</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. PALETA 80 / 15 / 5 -->
+    <section class="section">
+      <h2 class="section-title">1. Paleta Oficial (Regra 80 / 15 / 5)</h2>
+      <p class="section-desc">80% neutros limpos, 15% Azul CBE e apenas 5% Vermelho CBE como acento técnico.</p>
+      <div class="palette-row">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #07132B;"></div>
+          <div class="swatch-info"><div class="swatch-hex">#07132B</div><div>Surface Dark</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #0B1F44;"></div>
+          <div class="swatch-info"><div class="swatch-hex">#0B1F44</div><div>CBE Navy 900</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #002870;"></div>
+          <div class="swatch-info"><div class="swatch-hex">#002870</div><div>CBE Blue 700</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #E00A17;"></div>
+          <div class="swatch-info"><div class="swatch-hex">#E00A17</div><div>Acento Unico (5%)</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #F4F6F9;"></div>
+          <div class="swatch-info"><div class="swatch-hex">#F4F6F9</div><div>Surface Subtle</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #F2EFE9;"></div>
+          <div class="swatch-info"><div class="swatch-hex">#F2EFE9</div><div>Editorial Off-White</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LOGOS OFICIAIS -->
+    <section class="section">
+      <h2 class="section-title">2. Logos Oficiais (Regra de 8% a 12% da Largura)</h2>
+      <p class="section-desc">Em carrosséis, entram apenas na capa e no último slide. Nunca competem com a manchete.</p>
+      <div class="grid-3">
+        <div class="card card-light">
+          <div class="card-label">Fundos Claros</div>
+          <div class="asset-stage">
+            <img src="./logos/cbe-logo-horizontal-claro.png" alt="Logo Horizontal Claro" style="max-height: 72px;" />
+          </div>
+          <div class="card-name">cbe-logo-horizontal-claro.png</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Fundos Escuros & Fotos</div>
+          <div class="asset-stage">
+            <img src="./logos/cbe-logo-horizontal-escuro.png" alt="Logo Horizontal Escuro" style="max-height: 72px;" />
+          </div>
+          <div class="card-name">cbe-logo-horizontal-escuro.png</div>
+        </div>
+        <div class="card card-light">
+          <div class="card-label">Selo / Avatar / Laudos</div>
+          <div class="asset-stage">
+            <img src="./logos/cbe-logo-monograma.png" alt="Monograma CBE" style="max-height: 96px;" />
+          </div>
+          <div class="card-name">cbe-logo-monograma.png</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KIT DE SVGS PROPRIETARIOS -->
+    <section class="section">
+      <h2 class="section-title">3. Assets Proprietários em SVG (brand-kit/)</h2>
+      <p class="section-desc">Elementos vetoriais para dar profundidade editorial, continuidade entre slides e precisão de engenharia.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-label">Continuidade Seamless</div>
+          <div class="asset-stage">
+            <img src="./brand-kit/cbe-arco-seamless-duplo.svg" alt="Arco Seamless Duplo" />
+          </div>
+          <div class="card-name">cbe-arco-seamless-duplo.svg</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Assinatura Escura (6% Acento)</div>
+          <div class="asset-stage">
+            <img src="./brand-kit/cbe-linha-tecnica-escuro.svg" alt="Linha Tecnica Escuro" />
+          </div>
+          <div class="card-name">cbe-linha-tecnica-escuro.svg</div>
+        </div>
+        <div class="card card-light">
+          <div class="card-label">Assinatura Clara (6% Acento)</div>
+          <div class="asset-stage">
+            <img src="./brand-kit/cbe-linha-tecnica-claro.svg" alt="Linha Tecnica Claro" />
+          </div>
+          <div class="card-name">cbe-linha-tecnica-claro.svg</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Marcador de Detalhe (Silcar / WAGO)</div>
+          <div class="asset-stage">
+            <img src="./brand-kit/cbe-mira-tecnica.svg" alt="Mira Tecnica" />
+          </div>
+          <div class="card-name">cbe-mira-tecnica.svg</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Registro de Prancha (+)</div>
+          <div class="asset-stage" style="background-image: url('./brand-kit/cbe-marcas-registro.svg'); background-size: 100% 100%;">
+            <span class="cbe-meta" style="color: #94A3B8;">MARCAS +</span>
+          </div>
+          <div class="card-name">cbe-marcas-registro.svg</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. APLICACAO PRATICA (PADRAO OURO, ZERO MOLDURA) -->
+    <section class="section">
+      <h2 class="section-title">4. Padrões Oficiais de Composição (Zero Moldura)</h2>
+      <p class="section-desc">Variação real entre Capa Full-Bleed, Off-White Editorial (#F4EFE6) e Navy (#0B1F44) — sem caixinhas ou molduras em volta das fotos.</p>
+      <div class="post-preview-grid">
+        <!-- Modelo A: Capa Full-Bleed Editorial -->
+        <div>
+          <div class="post-frame bg-cbe-charcoal" style="padding: 24px 28px 20px;">
+            <img src="./producoes/2026-12-post-01-tarifa-hora-certa/assets/capa-solar-dusk.jpg" alt="Usina solar comercial" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; z-index: 0;" />
+            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,13,18,0.8) 0%, rgba(11,13,18,0.3) 50%, rgba(11,13,18,0.85) 100%); z-index: 1;"></div>
+            <div style="position: relative; z-index: 2;">
+              <div class="cbe-meta" style="color: #E2E8F0; font-size: 11px; margin-bottom: 10px;">#SOLUCOESEMENERGIA</div>
+              <div class="mini-headline" style="font-size: 32px;">GERAR AO MEIO-DIA NÃO PAGA <span style="color: #E00A17;">A NOITE.</span></div>
+            </div>
+            <div style="position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;">
+              <div></div>
+              <img src="./logos/cbe-logo-horizontal-escuro.png" alt="CBE" style="width: 84px;" />
+              <div style="justify-self: end; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600;">Swipe &rarr;</div>
+            </div>
+          </div>
+          <div class="post-frame-caption">Modelo A — Capa Exclusiva Full-Bleed (zero moldura)</div>
+        </div>
+
+        <!-- Modelo B: Off-White Editorial Integrado (sem moldura) -->
+        <div>
+          <div class="post-frame" style="background: #F4EFE6; color: #111827; padding: 28px; border-color: #DCE2EC;">
+            <img src="./producoes/2026-12-post-01-tarifa-hora-certa/assets/inversor-parede.jpg" alt="Inversor na parede" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% center; z-index: 0;" />
+            <div style="position: relative; z-index: 2; margin-left: auto; max-width: 52%; text-align: right;">
+              <span class="cbe-meta" style="color: #4B5563; font-size: 11px;">ENGENHARIA APLICADA</span>
+              <div class="mini-headline" style="font-size: 28px; color: #111827; margin-top: 8px;">MENOS PLACA CEGA. <span style="color: #E00A17;">MAIS PROJETO.</span></div>
+            </div>
+            <div style="position: relative; z-index: 2; margin-left: auto; max-width: 50%; text-align: right;">
+              <p class="mini-body" style="color: #1F2937; font-size: 13px;">Foto integrada diretamente no espaço negativo da parede limpa.</p>
+            </div>
+          </div>
+          <div class="post-frame-caption">Modelo B — Off-White Integrado com Espaço Negativo Lateral</div>
+        </div>
+
+        <!-- Modelo C: Navy CBE Tipografico + Arco (variacao de cor sem preto) -->
+        <div>
+          <div class="post-frame" style="background: #0B1F44; color: #F8FAFC; padding: 28px;">
+            <img class="layer-overlay" src="./brand-kit/cbe-grain-overlay.svg" alt="" style="width:100%;height:100%;object-fit:cover;" />
+            <img src="./brand-kit/cbe-arco-seamless-duplo.svg" alt="" style="position: absolute; left: 0; top: 0; width: 200%; height: 100%; object-fit: cover; opacity: 0.9; pointer-events: none; z-index: 1;" />
+            <div style="position: relative; z-index: 2;">
+              <span class="cbe-meta" style="color: #94A3B8; font-size: 11px;">CONFIABILIDADE INDUSTRIAL</span>
+            </div>
+            <div style="position: relative; z-index: 2;">
+              <div class="mini-headline" style="font-size: 34px;">QUADRO BARATO<br /><span style="color: #E00A17;">COBRA A CONTA.</span></div>
+              <p class="mini-body" style="margin-top: 12px;">Parada não programada custa mais que o projeto certo.</p>
+            </div>
+          </div>
+          <div class="post-frame-caption">Modelo C — Navy CBE + Arco Seamless (alternando fora do preto)</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

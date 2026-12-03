@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <!-- Mira Tecnica CBE para destacar detalhes em paineis, conexoes e falhas -->
+  <circle cx="84" cy="84" r="44" stroke="#E00A17" stroke-width="2.5" />
+  <circle cx="84" cy="84" r="6" fill="#E00A17" />
+  <!-- Cruz aberta -->
+  <line x1="84" y1="24" x2="84" y2="48" stroke="#E00A17" stroke-width="2" />
+  <line x1="84" y1="120" x2="84" y2="144" stroke="#E00A17" stroke-width="2" />
+  <line x1="24" y1="84" x2="48" y2="84" stroke="#E00A17" stroke-width="2" />
+  <line x1="120" y1="84" x2="144" y2="84" stroke="#E00A17" stroke-width="2" />
+  <!-- Linha guia de chamada -->
+  <polyline points="116,116 164,164 224,164" stroke="#E00A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "brand": "CBE | Corrêa Barbosa Engenharia",
+    "version": "1.0.0",
+    "gridBase": "4px",
+    "colorRatio": "80% Neutros / 15% Azul CBE / 5% Vermelho CBE"
+  },
+  "primitive": {
+    "color": {
+      "white": { "$value": "#FFFFFF", "$type": "color" },
+      "slate": {
+        "50": { "$value": "#F8FAFC", "$type": "color" },
+        "100": { "$value": "#F4F6F9", "$type": "color" },
+        "200": { "$value": "#DCE2EC", "$type": "color" },
+        "300": { "$value": "#C3CDDC", "$type": "color" },
+        "500": { "$value": "#64748B", "$type": "color" },
+        "600": { "$value": "#4B5563", "$type": "color" },
+        "900": { "$value": "#111827", "$type": "color" }
+      },
+      "cbeBlue": {
+        "50": { "$value": "#EEF3FB", "$type": "color" },
+        "100": { "$value": "#D9E4F5", "$type": "color" },
+        "600": { "$value": "#003888", "$type": "color" },
+        "700": { "$value": "#002870", "$type": "color" },
+        "800": { "$value": "#001F57", "$type": "color" }
+      },
+      "cbeNavy": {
+        "900": { "$value": "#0B1F44", "$type": "color" },
+        "950": { "$value": "#07132B", "$type": "color" }
+      },
+      "cbeRed": {
+        "50": { "$value": "#FEF2F2", "$type": "color" },
+        "600": { "$value": "#E00A17", "$type": "color" },
+        "700": { "$value": "#B90813", "$type": "color" }
+      },
+      "feedback": {
+        "success": { "$value": "#15803D", "$type": "color" },
+        "successSubtle": { "$value": "#F0FDF4", "$type": "color" },
+        "warning": { "$value": "#B45309", "$type": "color" },
+        "warningSubtle": { "$value": "#FFFBEB", "$type": "color" },
+        "error": { "$value": "#DC2626", "$type": "color" },
+        "errorSubtle": { "$value": "#FEF2F2", "$type": "color" }
+      }
+    },
+    "space": {
+      "1": { "$value": "4px", "$type": "dimension" },
+      "2": { "$value": "8px", "$type": "dimension" },
+      "3": { "$value": "12px", "$type": "dimension" },
+      "4": { "$value": "16px", "$type": "dimension" },
+      "5": { "$value": "20px", "$type": "dimension" },
+      "6": { "$value": "24px", "$type": "dimension" },
+      "8": { "$value": "32px", "$type": "dimension" },
+      "10": { "$value": "40px", "$type": "dimension" },
+      "12": { "$value": "48px", "$type": "dimension" },
+      "16": { "$value": "64px", "$type": "dimension" },
+      "20": { "$value": "80px", "$type": "dimension" },
+      "24": { "$value": "96px", "$type": "dimension" }
+    },
+    "radius": {
+      "sm": { "$value": "4px", "$type": "dimension" },
+      "md": { "$value": "8px", "$type": "dimension" },
+      "lg": { "$value": "12px", "$type": "dimension" },
+      "xl": { "$value": "16px", "$type": "dimension" }
+    },
+    "typography": {
+      "fontHeading": { "$value": "'Space Grotesk', system-ui, sans-serif", "$type": "fontFamily" },
+      "fontBody": { "$value": "'Inter', system-ui, sans-serif", "$type": "fontFamily" }
+    },
+    "motion": {
+      "easeOut": { "$value": "cubic-bezier(0.23, 1, 0.32, 1)", "$type": "cubicBezier" },
+      "easeInOut": { "$value": "cubic-bezier(0.77, 0, 0.175, 1)", "$type": "cubicBezier" },
+      "easeDrawer": { "$value": "cubic-bezier(0.32, 0.72, 0, 1)", "$type": "cubicBezier" },
+      "durationPress": { "$value": "150ms", "$type": "duration" },
+      "durationFast": { "$value": "160ms", "$type": "duration" },
+      "durationNormal": { "$value": "220ms", "$type": "duration" },
+      "durationExit": { "$value": "180ms", "$type": "duration" },
+      "durationModal": { "$value": "320ms", "$type": "duration" }
+    }
+  },
+  "semantic": {
+    "surface": {
+      "canvas": "{primitive.color.white}",
+      "subtle": "{primitive.color.slate.100}",
+      "dark": "{primitive.color.cbeNavy.950}",
+      "darkElevated": "{primitive.color.cbeNavy.900}"
+    },
+    "text": {
+      "primary": "{primitive.color.slate.900}",
+      "secondary": "{primitive.color.slate.600}",
+      "muted": "{primitive.color.slate.500}",
+      "onDark": "{primitive.color.slate.50}",
+      "onPrimary": "{primitive.color.white}"
+    },
+    "brand": {
+      "primary": "{primitive.color.cbeBlue.700}",
+      "primaryHover": "{primitive.color.cbeBlue.600}",
+      "primaryActive": "{primitive.color.cbeBlue.800}",
+      "primarySubtle": "{primitive.color.cbeBlue.50}",
+      "secondary": "{primitive.color.cbeNavy.900}",
+      "accent": "{primitive.color.cbeRed.600}"
+    },
+    "border": {
+      "hairline": "{primitive.color.slate.200}",
+      "strong": "{primitive.color.slate.300}",
+      "focus": "{primitive.color.cbeBlue.700}"
+    }
+  },
+  "component": {
+    "button": {
+      "heightSm": "32px",
+      "heightMd": "40px",
+      "heightLg": "48px",
+      "radiusSm": "{primitive.radius.md}",
+      "radiusMd": "{primitive.radius.md}",
+      "radiusLg": "{primitive.radius.lg}",
+      "activeScale": "0.97"
+    },
+    "card": {
+      "radiusOuter": "{primitive.radius.xl}",
+      "padding": "{primitive.space.6}",
+      "innerPadding": "{primitive.space.2}",
+      "radiusInner": "{primitive.radius.md}"
+    },
+    "input": {
+      "height": "40px",
+      "radius": "{primitive.radius.md}",
+      "paddingX": "{primitive.space.3}"
+    }
+  }
+}

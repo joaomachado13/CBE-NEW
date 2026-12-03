@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post 01 — A Energia Agora Tem Hora | CBE</title>
+  <link rel="stylesheet" href="../../brand-kit/cbe-post-kit.css" />
+  <style>
+    @font-face { font-family: 'Space Grotesk'; src: url('../../fonts/SpaceGrotesk-Regular.ttf') format('truetype'); font-weight: 400; }
+    @font-face { font-family: 'Space Grotesk'; src: url('../../fonts/SpaceGrotesk-Medium.ttf') format('truetype'); font-weight: 500; }
+    @font-face { font-family: 'Space Grotesk'; src: url('../../fonts/SpaceGrotesk-SemiBold.ttf') format('truetype'); font-weight: 600; }
+    @font-face { font-family: 'Space Grotesk'; src: url('../../fonts/SpaceGrotesk-Bold.ttf') format('truetype'); font-weight: 700; }
+    @font-face { font-family: 'Inter'; src: url('../../fonts/Inter_18pt-Regular.ttf') format('truetype'); font-weight: 400; }
+    @font-face { font-family: 'Inter'; src: url('../../fonts/Inter_18pt-Medium.ttf') format('truetype'); font-weight: 500; }
+    @font-face { font-family: 'Inter'; src: url('../../fonts/Inter_18pt-SemiBold.ttf') format('truetype'); font-weight: 600; }
+    @font-face { font-family: 'Inter'; src: url('../../fonts/Inter_18pt-Bold.ttf') format('truetype'); font-weight: 700; }
+
+    body {
+      background: #07132B;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      padding: 40px 24px 80px;
+    }
+
+    .topbar {
+      max-width: 1280px;
+      margin: 0 auto 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .topbar h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .topbar p {
+      color: #94A3B8;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .block {
+      max-width: 1280px;
+      margin: 0 auto 48px;
+    }
+
+    .block-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #CBD5E1;
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .single-wrap {
+      max-width: 480px;
+    }
+
+    .seamless-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .slide-viewport {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      position: relative;
+      container-type: inline-size;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .seamless-pair .slide-viewport {
+      border-radius: 0;
+      border: none;
+    }
+
+    .slide-card {
+      width: 100%;
+      height: 100%;
+      padding: 7.5cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Imagem panoramica 16:9 atravessando exatamente ao meio o par seamless */
+    .seamless-spread-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .seamless-spread-right {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 200%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .photo-box {
+      width: 100%;
+      flex: 1;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      margin: 3.5cqw 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .s-logo { width: 18cqw; height: auto; display: block; }
+    .s-meta {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2cqw;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s-h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 8cqw;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+
+    .s-h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 6.6cqw;
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .s-body {
+      font-family: 'Inter', sans-serif;
+      font-size: 2.9cqw;
+      line-height: 1.42;
+    }
+
+    .s-hammer {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.2cqw;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .big-stat {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 11cqw;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: #E00A17;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 18cqw 1fr;
+      gap: 2cqw;
+      padding: 2cqw 0;
+      border-bottom: 1px solid rgba(11, 31, 68, 0.14);
+      align-items: baseline;
+    }
+
+    .timeline-year {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 3.4cqw;
+      color: #E00A17;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Carrossel 01 — A Energia Agora Tem Hora</h1>
+      <p>Capa exclusiva (Slide 01) + Seamless apenas no miolo onde há continuidade (Slides 02–03) + Fechamento limpo</p>
+    </div>
+    <a href="../../index.html" style="color: #F8FAFC; font-family: 'Space Grotesk', sans-serif; font-size: 14px; text-decoration: none; border: 1px solid rgba(255,255,255,0.24); padding: 10px 16px; border-radius: 6px;">Voltar à Biblioteca</a>
+  </header>
+
+  <!-- 1. CAPA EXCLUSIVA (FULL-BLEED, ANATOMIA EDITORIAL COMPLETA) -->
+  <section class="block">
+    <div class="block-label">Slide 01 — Capa Exclusiva (Assinatura topo, @cbe.eng vertical, fonte documental, logo centralizada na base e Swipe)</div>
+    <div class="single-wrap">
+      <div class="slide-viewport">
+        <div class="slide-card bg-cbe-charcoal" style="padding: 6.5cqw 7.5cqw 5.5cqw;">
+          <img src="./assets/capa-solar-dusk.jpg" alt="Usina solar comercial ao entardecer" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; z-index: 0;" />
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,13,18,0.78) 0%, rgba(11,13,18,0.34) 48%, rgba(11,13,18,0.14) 68%, rgba(11,13,18,0.84) 100%); z-index: 1; pointer-events: none;"></div>
+
+          <!-- @cbe.eng na vertical esquerda -->
+          <div style="position: absolute; left: 2.6cqw; top: 52%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; z-index: 3; font-family: 'Space Grotesk', sans-serif; font-size: 2cqw; font-weight: 500; letter-spacing: 0.08em; color: rgba(248,250,252,0.78);">
+            @cbe.eng
+          </div>
+
+          <!-- Topo: Tagline + Manchete -->
+          <div style="position: relative; z-index: 2; padding-left: 2cqw;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3cqw;">
+              <span class="s-meta" style="color: #E2E8F0; font-size: 2cqw;">#SOLUCOESEMENERGIA</span>
+              <span class="s-meta" style="color: #94A3B8; font-size: 2cqw;">ANEEL | NT 14 &amp; 18</span>
+            </div>
+            <h2 class="s-h1" style="font-size: 9.8cqw; line-height: 0.88; max-width: 98%; text-shadow: 0 4px 20px rgba(0,0,0,0.65);">
+              GERAR AO MEIO-DIA<br />
+              NÃO PAGA A CONTA<br />
+              <span style="color: #E00A17;">DA NOITE.</span>
+            </h2>
+            <p class="s-body" style="color: #FFFFFF; font-size: 3.4cqw; font-weight: 600; line-height: 1.32; max-width: 88%; margin-top: 3cqw; text-shadow: 0 2px 14px rgba(0,0,0,0.9);">
+              O que a proposta da Tarifa Hora Certa muda para quem tem ou vai instalar energia solar.
+            </p>
+          </div>
+
+          <!-- Rodape: Logo Centralizada + Swipe + Fontes bem embaixo -->
+          <div style="position: relative; z-index: 2; padding-left: 2cqw;">
+            <div style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 2.2cqw;">
+              <div></div>
+              <img src="../../logos/cbe-logo-horizontal-escuro.png" alt="CBE" style="width: 24cqw; height: auto; display: block;" />
+              <div style="justify-self: end; font-family: 'Space Grotesk', sans-serif; font-size: 2.3cqw; font-weight: 600; color: #F8FAFC; letter-spacing: 0.04em;">
+                Swipe &rarr;
+              </div>
+            </div>
+            <div style="font-family: 'Inter', sans-serif; font-size: 1.9cqw; color: rgba(226,232,240,0.72);">
+              Fontes: Portal Solar, ANEEL (NT 14 &amp; 18/2026), nov. 2026.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MIOLO SEAMLESS: SLIDES 02 E 03 -->
+  <section class="block">
+    <div class="block-label">Slides 02 e 03 — Par Seamless no Miolo (Medidor, planta e barramentos cruzando a costura)</div>
+    <div class="seamless-pair">
+      <!-- SLIDE 02 -->
+      <div class="slide-viewport">
+        <div class="slide-card" style="background: #F4EFE6;">
+          <img class="seamless-spread-left" src="./assets/seamless-medidor-planta.jpg" alt="Medidor inteligente e planta eletrica" />
+          <div style="position: relative; z-index: 2; max-width: 64%;">
+            <span class="s-meta" style="color: #4B5563;">SIMULAÇÃO ANEEL | NT 18/2026</span>
+            <div class="big-stat" style="margin-top: 1.5cqw;">68%</div>
+            <h2 class="s-h2" style="color: #111827;">PODEM PAGAR <span style="color: #E00A17;">MAIS CARO.</span></h2>
+          </div>
+          <div style="position: relative; z-index: 2; max-width: 62%;">
+            <p class="s-body" style="color: #1F2937;">Estudo da própria ANEEL aponta alta média de <strong>R$ 118 a R$ 135/mês</strong> em unidades com GD que não ajustarem o horário de consumo.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 03 -->
+      <div class="slide-viewport">
+        <div class="slide-card" style="background: #F4EFE6;">
+          <img class="seamless-spread-right" src="./assets/seamless-medidor-planta.jpg" alt="Medidor inteligente e planta eletrica" />
+          <div style="position: relative; z-index: 2; text-align: right; margin-left: auto; max-width: 68%;">
+            <span class="s-meta" style="color: #4B5563;">ENQUADRAMENTO AUTOMÁTICO</span>
+            <h2 class="s-h2" style="color: #111827; margin-top: 1.5cqw;">A TARIFA BRANCA DEIXA DE SER <span style="color: #002870;">OPCIONAL.</span></h2>
+          </div>
+          <div style="position: relative; z-index: 2; margin-left: auto; max-width: 60%; text-align: left;">
+            <div class="timeline-row">
+              <div class="timeline-year">2028</div>
+              <div class="s-body" style="color: #111827; font-size: 2.4cqw;">&ge; 1.800 kWh/mês (~1 mi)</div>
+            </div>
+            <div class="timeline-row">
+              <div class="timeline-year">2029</div>
+              <div class="s-body" style="color: #111827; font-size: 2.4cqw;">&ge; 1.000 kWh/mês (+1,1 mi)</div>
+            </div>
+            <div class="timeline-row" style="border-bottom: none;">
+              <div class="timeline-year">2031</div>
+              <div class="s-body" style="color: #111827; font-size: 2.4cqw;">&ge; 500 kWh/mês (85% comércio)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SLIDES INDIVIDUAIS FINAIS: 04, 05 E 06 -->
+  <section class="block">
+    <div class="block-label">Slides 04, 05 e 06 — Ritmo alternado (Navy tipográfico, Foto Real ACERVO-CBE e Fechamento Off-white sem grid)</div>
+    <div class="grid-3">
+      <!-- SLIDE 04: IMAGEM 4:5 EXATA NOS 4 CANTOS + MANCHETE DE IMPACTO NO MIOLO -->
+      <div class="slide-viewport">
+        <div class="slide-card" style="background: #020202; color: #F8FAFC; justify-content: center; align-items: center; text-align: center;">
+          <img src="./assets/equipamentos-4-5.jpg" alt="Equipamentos nos 4 cantos" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none;" />
+          <div style="position: relative; z-index: 2; max-width: 78%; display: flex; flex-direction: column; align-items: center; gap: 3.2cqw;">
+            <span class="s-meta" style="color: #94A3B8;">QUEM VAI SER AFETADO</span>
+            <h2 class="s-h1" style="font-size: 9.2cqw; line-height: 0.88; letter-spacing: -0.04em;">
+              USOU À NOITE?<br />
+              <span style="background: #E00A17; color: #FFFFFF; padding: 0.6cqw 2cqw; display: inline-block; margin-top: 1cqw;">VAI SENTIR.</span>
+            </h2>
+            <div style="display: flex; flex-direction: column; gap: 2cqw; width: 100%; margin-top: 1cqw;">
+              <div style="border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 1.6cqw;">
+                <div class="s-hammer" style="font-size: 3.3cqw; color: #FFFFFF;">COMÉRCIO E PEQUENA INDÚSTRIA</div>
+                <p class="s-body" style="color: #94A3B8; font-size: 2.6cqw; margin-top: 0.3cqw;">Pico de carga no fim da tarde e à noite</p>
+              </div>
+              <div style="border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 1.6cqw;">
+                <div class="s-hammer" style="font-size: 3.3cqw; color: #FFFFFF;">NOVOS SOLARES E ELETROPOSTOS</div>
+                <p class="s-body" style="color: #94A3B8; font-size: 2.6cqw; margin-top: 0.3cqw;">Entram direto na tarifa horária, sem saída</p>
+              </div>
+              <div>
+                <div class="s-hammer" style="font-size: 3.3cqw; color: #FFFFFF;">RURAL E RESIDÊNCIAS &ge; 500 KWH</div>
+                <p class="s-body" style="color: #94A3B8; font-size: 2.6cqw; margin-top: 0.3cqw;">Crédito das 12h vale menos no pico noturno</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 05: INVERSOR DE PAREDE INTEGRADO (ZERO MOLDURA, TEXTO NA PAREDE DIREITA) -->
+      <div class="slide-viewport">
+        <div class="slide-card" style="background: #F4EFE6; color: #111827;">
+          <img src="./assets/inversor-parede.jpg" alt="Inversor hibrido instalado na parede" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% center; z-index: 0;" />
+          <div style="position: relative; z-index: 2; margin-left: auto; max-width: 48%; text-align: right;">
+            <span class="s-meta" style="color: #4B5563;">ENGENHARIA APLICADA</span>
+            <h2 class="s-h2" style="color: #111827; margin-top: 2cqw; font-size: 6cqw;">MENOS PLACA CEGA. <span style="color: #E00A17;">MAIS ENGENHARIA.</span></h2>
+          </div>
+          <div style="position: relative; z-index: 2; margin-left: auto; max-width: 46%; text-align: right;">
+            <p class="s-body" style="color: #1F2937; font-size: 2.75cqw;">Curva de carga horária, inversor híbrido e infraestrutura dimensionada protegem o seu retorno.</p>
+            <div class="s-hammer" style="color: #0B1F44; margin-top: 2cqw; font-size: 2.8cqw;">O retorno está no projeto, não no kit.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 06: FECHAMENTO OFF-WHITE EDITORIAL (SEM GRID) -->
+      <div class="slide-viewport">
+        <div class="slide-card" style="background: #F4EFE6; color: #111827;">
+          <img class="layer-overlay" src="../../brand-kit/cbe-marcas-registro.svg" alt="" style="width:100%;height:100%;object-fit:cover; opacity: 0.6;" />
+          <div style="position: relative; z-index: 2;">
+            <img class="s-logo" src="../../logos/cbe-logo-horizontal-claro.png" alt="CBE" />
+          </div>
+          <div style="position: relative; z-index: 2;">
+            <h2 class="s-h1" style="font-size: 7.4cqw; color: #111827;">NÃO COMPRE SOLAR PELA MÉDIA DO ANO.<br /><span style="color: #E00A17;">PROJETE PELO HORÁRIO.</span></h2>
+            <div style="margin-top: 3.5cqw; border-left: 3px solid #002870; padding-left: 3cqw;">
+              <p class="s-body" style="color: #374151;">Análise de curva de carga horária</p>
+              <p class="s-body" style="color: #374151;">Projetos solares e híbridos sob medida</p>
+              <p class="s-body" style="color: #374151;">Infraestrutura elétrica desde 2014</p>
+            </div>
+          </div>
+          <div style="position: relative; z-index: 2;">
+            <div class="s-hammer" style="color: #0B1F44; font-size: 3cqw; margin-bottom: 2cqw;">Fale com a engenharia da CBE e avalie sua unidade.</div>
+            <img src="../../brand-kit/cbe-linha-tecnica-claro.svg" alt="" style="width: 100%; margin-bottom: 1.8cqw;" />
+            <div class="s-meta" style="color: #4B5563; font-size: 1.9cqw;">CBE | CORRÊA BARBOSA ENGENHARIA — DESDE 2014</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const idx = parseInt(new URLSearchParams(window.location.search).get('slide'), 10);
+      if (!idx || idx < 1) return;
+      const slides = document.querySelectorAll('.slide-viewport');
+      const target = slides[idx - 1];
+      if (!target) return;
+      document.documentElement.style.cssText = 'margin:0;padding:0;overflow:hidden;';
+      document.body.style.cssText = 'margin:0;padding:0;background:#000;overflow:hidden;width:1080px;height:1350px;';
+      document.body.innerHTML = '';
+      target.style.cssText = 'width:1080px;height:1350px;border:none;border-radius:0;margin:0;';
+      document.body.appendChild(target);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+/* ==========================================================================
+   CBE | Correa Barbosa Engenharia — Kit Base de Producao Editorial (HTML/CSS)
+   Grid estrito de 4px | Paleta 80/15/5 | Padrao Poster Editorial
+   ========================================================================== */
+
+:root {
+  /* Neutros (80%) */
+  --surface-canvas: #FFFFFF;
+  --surface-subtle: #F4F6F9;
+  --surface-editorial-light: #F2EFE9;
+  --surface-dark: #07132B;
+  --surface-charcoal: #0B0D12;
+  --border-hairline: #DCE2EC;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-on-dark: #F8FAFC;
+
+  /* Azul CBE (15%) */
+  --cbe-navy-900: #0B1F44;
+  --cbe-blue-700: #002870;
+  --cbe-blue-600: #003888;
+
+  /* Acento Unico (5%) */
+  --cbe-red-600: #E00A17;
+
+  /* Grid 4px */
+  --grid-margin: 64px;
+  --grid-margin-compact: 48px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.cbe-slide {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--grid-margin);
+}
+
+/* Fundos Oficiais */
+.bg-cbe-dark {
+  background-color: var(--surface-dark);
+  color: var(--text-on-dark);
+}
+
+.bg-cbe-charcoal {
+  background-color: var(--surface-charcoal);
+  color: var(--text-on-dark);
+}
+
+.bg-cbe-light {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+}
+
+.bg-cbe-editorial {
+  background-color: var(--surface-editorial-light);
+  color: var(--text-primary);
+}
+
+/* Camadas de Textura e Grid */
+.layer-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Tipografia Editorial */
+.cbe-headline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.cbe-headline .accent-red {
+  color: var(--cbe-red-600);
+}
+
+.cbe-headline .accent-blue {
+  color: var(--cbe-blue-700);
+}
+
+.cbe-body {
+  font-family: 'Inter', sans-serif;
+  font-size: 28px;
+  line-height: 1.42;
+  font-weight: 400;
+}
+
+.cbe-hammer {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.cbe-meta {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Presets Fotograficos */
+.photo-fullbleed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-dramatic {
+  filter: contrast(1.14) saturate(0.78) brightness(0.86);
+}
+
+.photo-pb-editorial {
+  filter: grayscale(100%) contrast(1.25) brightness(0.85);
+}
+
+.scrim-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 13, 18, 0.05) 0%, rgba(11, 13, 18, 0.45) 55%, rgba(11, 13, 18, 0.96) 100%);
+  pointer-events: none;
+}
+
+.scrim-top {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(11, 13, 18, 0.05) 0%, rgba(11, 13, 18, 0.45) 55%, rgba(11, 13, 18, 0.96) 100%);
+  pointer-events: none;
+}
+
+/* Integracao Suave de Quadros (elimina bagunca de oficina/bancada nas bordas e no topo) */
+.photo-integrated {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 54% 48%, #000 42%, transparent 94%);
+  mask-image: radial-gradient(ellipse 78% 72% at 54% 48%, #000 42%, transparent 94%);
+}
+
+.photo-integrated-bottom {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 62%, transparent 98%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 62%, transparent 98%);
+}
+
+/* Logo Padronizada (8% a 12% da largura, apenas Capa e Ultimo Slide) */
+.cbe-logo-slot {
+  width: 120px;
+  height: auto;
+  display: block;
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2160 1350" width="2160" height="1350" fill="none">
+  <!-- Arco de Energia CBE Robusto para Carrossel Seamless (corte central em x=1080) -->
+  <path
+    d="M -120 1040 C 320 1040, 620 460, 1080 460 C 1540 460, 1840 1040, 2280 1040"
+    stroke="#E00A17"
+    stroke-width="84"
+    stroke-linecap="round"
+  />
+  <path
+    d="M -120 1120 C 320 1120, 620 540, 1080 540 C 1540 540, 1840 1120, 2280 1120"
+    stroke="#E00A17"
+    stroke-opacity="0.35"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M -120 960 C 320 960, 620 380, 1080 380 C 1540 380, 1840 960, 2280 960"
+    stroke="#FFFFFF"
+    stroke-opacity="0.14"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+</svg>
